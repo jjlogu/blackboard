@@ -9,9 +9,18 @@ def bubble_sort(arr):
 def bubble_sort_r(arr, n):
     if n == 1:
         return
+    '''
+    The best case occurs if the given array is already sorted. We can reduce the time complexity to O(N) by just adding a small check inside the recursive function. 
+    We will check in the first recursion call if any swap is taking place. If the array is already sorted no swap will occur and we will return from the recursion call. 
+    Thus the number of recursions will be just 1. And our overall time complexity will be O(N).
+    '''
+    didSwap = False
     for j in range(0, n-1):
         if arr[j] > arr[j+1]:
             arr[j], arr[j+1] = arr[j+1], arr[j]
+            didSwap = True
+    if not didSwap:
+        return
     bubble_sort_r(arr, n-1)
 
 
@@ -25,13 +34,22 @@ def selection_sort(arr):
     return arr
 
 def insertion_sort(arr):
-    for i in range(1,len(arr)):
-        for j in range(i, 0, -1):
-            if arr[j] < arr[j-1]:
-                arr[j], arr[j-1] = arr[j-1], arr[j]
-            print((i,j),arr)
+    for i in range(1, len(arr)):
+        j=i
+        while j > 0 and arr[j] < arr[j-1]:
+            arr[j], arr[j-1] = arr[j-1], arr[j]
+            j-=1
     
     return arr
+
+def insertion_sort_r(arr, i):
+    if i >= len(arr):
+        return
+    j = i 
+    while j > 0 and arr[j] < arr[j-1]:
+        arr[j], arr[j-1] = arr[j-1], arr[j]
+        j -= 1
+    insertion_sort_r(arr, i+1)
 
 
 def merge_sort(arr):
@@ -67,6 +85,32 @@ def merge_sort(arr):
 
     return arr
 
+def quick_sort(arr):
+    def quick_sort_r(arr, low, high):
+        if low >= high:
+            return
+        p_index =  partition(arr, low, high)
+        print(arr)
+        quick_sort_r(arr, low, p_index-1)
+        quick_sort_r(arr, p_index+1, high)
+
+    def partition(arr, low, high) -> int:
+        pivot = arr[low]
+        left = low+1
+        right = high
+        while left < right:
+            while arr[left] <= pivot and left < high:
+                left+=1
+            while arr[right] > pivot and right > low+1:
+                right-=1
+            if left < right:
+                arr[left], arr[right] = arr[right], arr[left]
+        arr[low], arr[right] = arr[right], arr[low]
+        return right
+
+    quick_sort_r(arr, 0, len(arr)-1)
+
+
 
 def main():
     arr = [3,1,6,2,4,9,7,8]
@@ -75,7 +119,9 @@ def main():
     # print(bubble_sort(arr[:]))
     t = arr[:]
     print(t)
-    bubble_sort_r(t, len(t))
+    # bubble_sort_r(t, len(t))
+    # insertion_sort_r(t, 1)
+    quick_sort(t)
     print(t)
     # print(insertion_sort(arr[:]))
     # print(merge_sort(arr[:]))
