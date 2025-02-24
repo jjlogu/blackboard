@@ -23,11 +23,14 @@ func main() {
 	friends := [2]string{"Mark", "Marry"}
 
 	// searching for a single friend in a list of people.
-
 outer: //label, it doesn't conflict with other names
+
 	// iterating over the array.
 	for index, name := range people { // range returns both the index and the elements of the array one by one
-		for _, friend := range friends { //iterating over the second array
+		fmt.Printf("outer loop %d %s \n", index, name)
+		for iindex, friend := range friends { //iterating over the second array
+			fmt.Printf("inner loop %d %s \n", iindex, friend)
+
 			if name == friend {
 				fmt.Printf("FOUND A FRIEND: %q at index %d\n", friend, index)
 				break outer //breaking outside the outer loop which terminates

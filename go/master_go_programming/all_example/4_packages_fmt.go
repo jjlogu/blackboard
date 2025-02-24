@@ -58,4 +58,6 @@ func main() {
 	// fmt.Sprintf() returns a string. Uses the same verbs as fmt.Printf()
 	s := fmt.Sprintf("a is %d, b is %f, c is %s \n", a, b, c)
 	fmt.Println(s) // => a is 10, b is 15.500000, c is Gophers
+
+	// Refer:  for more verbs https://pkg.go.dev/fmt
 }

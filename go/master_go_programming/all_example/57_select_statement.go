@@ -16,8 +16,9 @@ func main() {
 	s := time.Now().UnixNano() / 1000000
 
 	// The `select` statement lets a goroutine wait on multiple communication operations.
-	// A select blocks until one of its cases can run, then it executes that case.
+	// A select blocks until one of its cases can run, then it executes that case. It chooses one at random if multiple are ready.
 	// Select is only used with channels.
+	// The default case in a select is run if no other case is ready.
 
 	// declaring 2 channels
 	c1 := make(chan string)

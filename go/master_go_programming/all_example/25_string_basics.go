@@ -48,6 +48,19 @@ Brand: Nike`)
 	// concatenating strings (+)
 	// Go creates a new string because strings are immutable in Go (this is not efficient).
 	// Refer: https://stackoverflow.com/questions/1760757/how-to-efficiently-concatenate-strings-in-go
+	/**
+		Efficient way is to use strings.builder:
+	    	It's ready to use from the get-go.
+	    	You don't need to initialize it.
+
+			var sb strings.Builder
+
+			for i := 0; i < 1000; i++ {
+				sb.WriteString("a")
+			}
+
+			fmt.Println(sb.String())
+	**/
 	var s3 = "I love " + "Go " + "Programming"
 	fmt.Println(s3 + "!") // -> I love Go Programming!
 
